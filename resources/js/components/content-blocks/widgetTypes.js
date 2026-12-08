@@ -125,7 +125,8 @@ export default {
                 return 'Aucun produit choisi';
             }
 
-            return 'Produit #' + attrs.productid + (attrs.title ? ' : ' + attrs.title : '');
+            return 'Produit #' + attrs.productid + (attrs.title ? ' : ' + attrs.title : '')
+                + (attrs.eyebrow ? ' · « ' + attrs.eyebrow + ' »' : '');
         },
         fields: [
             {
@@ -134,6 +135,20 @@ export default {
                 label: 'Produit du catalogue du site',
                 input: 'product',
                 default: '',
+            },
+            {
+                attr: 'eyebrow',
+                label: 'Accroche (pastille au-dessus de l\'encart)',
+                input: 'text',
+                default: '',
+                placeholder: 'Optionnel. Ex : Notre choix pour débuter',
+            },
+            {
+                attr: 'contextline',
+                label: 'Phrase de contexte',
+                input: 'text',
+                default: '',
+                placeholder: 'Optionnel. Ex : Pour jouer à deux, un jeu de 32 cartes suffit',
             },
         ],
     },

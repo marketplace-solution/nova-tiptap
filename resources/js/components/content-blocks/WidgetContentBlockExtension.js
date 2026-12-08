@@ -48,6 +48,13 @@ export default Node.create({
             productid: {
                 default: '',
             },
+            // Bloc produit : accroche et phrase de contexte propres à ce bloc
+            eyebrow: {
+                default: '',
+            },
+            contextline: {
+                default: '',
+            },
             key: {
                 default: '',
             },
