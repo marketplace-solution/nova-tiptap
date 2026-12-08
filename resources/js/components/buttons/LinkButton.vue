@@ -55,6 +55,26 @@
                                 v-text="ttt('external links should start with http:// or https://')"
                             ></div>
 
+                            <template v-if="field.productSearchUrl">
+                                <label
+                                    class="block text-sm mt-3 mb-1 ml-1"
+                                    v-text="ttt('product link')"
+                                >
+                                </label>
+
+                                <ProductPicker
+                                    v-model="productId"
+                                    v-model:label="productLabel"
+                                    :searchUrl="field.productSearchUrl"
+                                    :postId="field.productSearchPostId"
+                                />
+
+                                <div
+                                    class="ml-1 mt-1 help-text"
+                                    v-text="ttt('product link help')"
+                                ></div>
+                            </template>
+
                             <div class="flex items-center mt-3">
                                 <Checkbox
                                     @input="openInNewWindow = !openInNewWindow"
@@ -233,7 +253,7 @@
                             dusk="set-link-button"
                             type="button"
                             @click="linkMode == 'url' ? setLinkFromUrl($event) : uploadAndAddFile($event)"
-                            :disabled="(linkMode == 'url' && !url) || (linkMode == 'file' && !file)"
+                            :disabled="(linkMode == 'url' && !url && !productId) || (linkMode == 'file' && !file)"
                             :label="linkMode == 'url' ? ttt('set link') : ttt('upload and link file')"
                         />
                     </div>
@@ -272,6 +292,7 @@ import { library } from "@fortawesome/fontawesome-svg-core";
 import { faTimesCircle } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 import BaseButton from "./BaseButton.vue";
+import ProductPicker from "../content-blocks/ProductPicker.vue";
 
 import translations from "../../mixins/translations";
 
@@ -299,6 +320,8 @@ export default {
             noopener: false,
             noreferrer: false,
             obf: false,
+            productId: "",
+            productLabel: "",
         };
     },
 
@@ -306,6 +329,7 @@ export default {
         FontAwesomeIcon,
         BaseButton,
         Button,
+        ProductPicker,
     },
 
     computed: {
@@ -385,7 +409,11 @@ export default {
                 this.noopener = attributes.rel && attributes.rel.indexOf("noopener") > -1 ? true : false;
                 this.noreferrer = attributes.rel && attributes.rel.indexOf("noreferrer") > -1 ? true : false;
                 this.obf = attributes.obf != null && attributes.obf !== false;
+                this.productId = attributes["data-product-link"] ? String(attributes["data-product-link"]) : "";
+                this.productLabel = "";
             } else {
+                this.productId = "";
+                this.productLabel = "";
                 this.url = "";
                 this.openInNewWindow = false;
                 this.nofollow = false;
@@ -478,6 +506,14 @@ export default {
                 href: this.url,
                 "tt-mode": "url",
             };
+
+            // Lien produit : l'app remplace ce lien par un lien affilié obfusqué, l'adresse n'est pas utilisée
+            if (this.productId) {
+                attributes.href = "#";
+                attributes["data-product-link"] = String(this.productId);
+            } else {
+                attributes["data-product-link"] = null;
+            }
 
             if (this.openInNewWindow) {
                 attributes.target = "_blank";

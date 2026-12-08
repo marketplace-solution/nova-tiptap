@@ -140,6 +140,14 @@
                                 </button>
                             </div>
 
+                            <ProductPicker
+                                v-else-if="field.input === 'product'"
+                                v-model="values[field.attr]"
+                                v-model:label="values[field.labelAttr]"
+                                :searchUrl="extension.options.productSearchUrl"
+                                :postId="extension.options.productSearchPostId"
+                            />
+
                             <input
                                 v-else
                                 :type="field.input === 'number' ? 'number' : 'text'"
@@ -216,6 +224,7 @@
 <script>
 
 import ContentBlockWrapper from './ContentBlockWrapper';
+import ProductPicker from './ProductPicker.vue';
 import widgetTypes from './widgetTypes.js';
 import { nodeViewProps } from '@tiptap/vue-3';
 
@@ -223,7 +232,8 @@ export default {
     props: nodeViewProps,
 
     components: {
-        ContentBlockWrapper
+        ContentBlockWrapper,
+        ProductPicker,
     },
 
     data() {
@@ -282,6 +292,10 @@ export default {
 
             _.each(this.config.fields, (field) => {
                 values[field.attr] = this.node.attrs[field.attr] || field.default;
+
+                if (field.labelAttr) {
+                    values[field.labelAttr] = this.node.attrs[field.labelAttr] || '';
+                }
             });
 
             this.values = values;

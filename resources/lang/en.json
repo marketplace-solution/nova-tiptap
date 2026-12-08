@@ -53,6 +53,8 @@
     "obf help": "The link is hidden from search engines: rendered on the site as an encoded clickable block instead of a real link.",
     "obf label": "Obfuscated link",
     "open in new window": "Open in new window",
+    "product link": "Product link (affiliate)",
+    "product link help": "Pick a product from the site catalogue: these words become a tracked affiliate link to Amazon. The address typed above is then ignored.",
     "ordered list": "Ordered List",
     "ratio": "Ratio",
     "redo": "Redo",

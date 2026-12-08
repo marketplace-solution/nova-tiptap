@@ -57,6 +57,8 @@
     "open in new window": "Ouvrir dans un nouvel onglet",
     "ordered list": "Numérotation",
     "orderedList": "Numérotation",
+    "product link": "Lien vers un produit (affilié)",
+    "product link help": "Choisir un produit du catalogue du site : ces mots deviennent un lien affilié vers Amazon, suivi comme les boutons. L'adresse saisie plus haut est alors ignorée.",
     "ratio": "Format (ratio)",
     "redo": "Rétablir",
     "rounded corners": "Coins arrondis",

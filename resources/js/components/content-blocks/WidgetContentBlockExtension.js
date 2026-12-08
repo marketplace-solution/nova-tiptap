@@ -11,6 +11,14 @@ export default Node.create({
 
     draggable: true,
 
+    addOptions() {
+        // Recherche de produits du bloc produit, fournie par le champ PHP (FormField.vue)
+        return {
+            productSearchUrl: null,
+            productSearchPostId: null,
+        }
+    },
+
     addAttributes() {
         // Union of the attributes of every widget type (widgetTypes.js);
         // irrelevant ones stay at their default.
@@ -34,6 +42,10 @@ export default Node.create({
                 default: 'card',
             },
             title: {
+                default: '',
+            },
+            // Bloc produit (type="product") : id du produit du catalogue du site
+            productid: {
                 default: '',
             },
             key: {

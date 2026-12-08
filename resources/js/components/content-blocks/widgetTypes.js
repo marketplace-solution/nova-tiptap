@@ -13,6 +13,8 @@
  * - input 'text' / 'number': label + placeholder + optional min/max.
  * - showIf: { attr: value } or { attr: [value, value] } — field only
  *   visible when the attr matches (one of) the expected value(s).
+ * - input 'product': product picker (ProductPicker.vue) — stores the product
+ *   id in the attr and its name in `labelAttr` (editor summary only).
  */
 export default {
     getyourguide: {
@@ -110,6 +112,28 @@ export default {
                 input: 'text',
                 default: '',
                 placeholder: 'Optionnel : remplace le titre par défaut',
+            },
+        ],
+    },
+
+    product: {
+        label: 'Bloc produit',
+        icon: '🛒',
+        accent: '#ffa41c',
+        summarize(attrs) {
+            if (!attrs.productid) {
+                return 'Aucun produit choisi';
+            }
+
+            return 'Produit #' + attrs.productid + (attrs.title ? ' : ' + attrs.title : '');
+        },
+        fields: [
+            {
+                attr: 'productid',
+                labelAttr: 'title',
+                label: 'Produit du catalogue du site',
+                input: 'product',
+                default: '',
             },
         ],
     },

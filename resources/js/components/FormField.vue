@@ -542,7 +542,10 @@
                 }),
                 VideoContentBlockExtension,
                 GalleryContentBlockExtension,
-                WidgetContentBlockExtension,
+                WidgetContentBlockExtension.configure({
+                    productSearchUrl: this.field.productSearchUrl || null,
+                    productSearchPostId: this.field.productSearchPostId || null,
+                }),
                 Link.extend({
                     addAttributes() {
                         return {
@@ -554,6 +557,10 @@
                             rel: String,
                             title: String,
                             download: String,
+                            // Lien produit : id d'un produit du catalogue, rendu en lien affilié par l'app
+                            "data-product-link": {
+                                default: null,
+                            },
                             obf: {
                                 default: null,
                                 // Liens historiques stockés avec l'attribut sans valeur (<a obf>) :
